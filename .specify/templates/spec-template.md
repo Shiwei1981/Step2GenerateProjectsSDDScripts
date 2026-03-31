@@ -5,6 +5,14 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+## Project Metadata *(mandatory)*
+
+- **Project Name**: [Child project name]
+- **Subdirectory**: `AIGovern<ProjectName>`
+- **GitHub Repository**: `AIGovenDemo<ProjectName>`
+- **Project Purpose**: [Single-sentence purpose tied to the approved decomposition scope]
+- **Out of Scope**: [Explicit exclusions that prevent hidden scope expansion]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -99,6 +107,79 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
+
+## Non-Functional Requirements *(mandatory)*
+
+- **NFR-001**: [Security, privacy, reliability, usability, auditability, or performance rule with a measurable threshold]
+- **NFR-002**: [Constraint tied to POC simplicity, statelessness, or operational limits]
+- **NFR-003**: [Evidence, retention, or observability rule tied to verifiable outputs]
+
+## Documentation Validation *(mandatory)*
+
+### Official Documentation Sources
+
+- [Microsoft or other official source that validates a specific API, SDK, auth method, or deployment pattern]
+- [Official source for preview or deprecated dependency, if applicable, with clear label]
+
+### Validation Notes
+
+- [Design claim validated by the source above]
+- [Gap, ambiguity, or compensating Microsoft-native control if direct support is unavailable]
+- When the child project depends on Azure SQL, state the approved runtime database name explicitly and use the current constitutional baseline unless a newer amendment overrides it.
+
+## Security, Identity, and Secrets *(mandatory)*
+
+- **Authentication Flow**: [How users authenticate with Entra ID]
+- **Service Identity Boundary**: [Per-application or per-service Entra app registration plan]
+- **Authorization Scope**: [Least-privilege roles, permissions, and access boundaries]
+- **Secrets Strategy**: [Environment variables, managed identity, or other approved secret-delivery mechanism]
+
+## Azure and IaC Design *(mandatory)*
+
+- **Azure Services**: [Required Azure resources and service dependencies]
+- **IaC Approach**: [ARM-compatible design; note Bicep usage if applicable]
+- **Manual Steps**: [Only unavoidable manual steps, each explicitly justified]
+- **Environment Dependencies**: [Subscription, resource group, tenant, endpoints, and certificates that matter for this project]
+
+## Environment Variable Strategy *(mandatory)*
+
+- **Required Variables**: [Name, purpose, and owner of each environment variable]
+- **Secret Variables**: [Which variables are secret and how they are sourced]
+- **Non-Secret Variables**: [Configuration variables that may be committed or templated safely]
+
+## Git and GitHub Setup *(mandatory)*
+
+- **Repository Convention**: `AIGovenDemo<ProjectName>`
+- **Branching / Protection Assumptions**: [Required defaults or constraints]
+- **Push Script Requirements**: [What automation or helper script is required to push, validate, or bootstrap the child project]
+
+## Entra Application Registration Requirements *(mandatory)*
+
+- **Application Registrations**: [Each required app registration and its owning component]
+- **Delegated / Application Permissions**: [Required permission set and justification]
+- **Redirect URIs / Audience**: [Relevant app-registration configuration]
+
+## Dashboard Data Sources and Metric Traceability *(mandatory when dashboards, metrics, or evidence are in scope)*
+
+- **Data Source**: [Real system of record]
+- **Collection Method**: [How data is gathered from the environment]
+- **Metric Derivation**: [How each dashboard number, status, or finding is computed]
+- **Freshness / Update Rule**: [Refresh expectation or collection cadence]
+- **Evidence Integrity Constraint**: Metrics, findings, alerts, and audit evidence MUST NOT be fabricated.
+
+## Test Design *(mandatory)*
+
+### Test Strategy
+
+- **Levels**: [Unit, integration, contract, end-to-end, manual validation, or other applicable levels]
+- **Tools**: [Exact test tools and supporting utilities]
+- **Traceability**: [How tests map to stories, requirements, and success criteria]
+
+### Test Cases
+
+- **TC-001**: [Named test case with target requirement or story and pass/fail expectation]
+- **TC-002**: [Named test case]
+- **TC-003**: [Named test case]
 
 ## Success Criteria *(mandatory)*
 

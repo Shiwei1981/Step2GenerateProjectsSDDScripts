@@ -1,0 +1,187 @@
+portfolio:
+  name: AIGovern Step 2 Program Decomposition
+  branch: 001-portfolio-decomposition
+  spec: specs/001-portfolio-decomposition/spec.md
+  plan: specs/001-portfolio-decomposition/plan.md
+  constitution: .specify/memory/constitution.md
+  database:
+    server: aigovernadvworksdb.database.windows.net
+    name: aigovernadvworksdb
+  environment:
+    tenant: MngEnvMCAP029189.onmicrosoft.com
+    subscription: 47da4b42-0493-49ff-b3c8-45df3ae06821
+    resourceGroup: AIGovernDemoRG
+    domain: aigovdemo.contoso.com
+    vms:
+      - CommercialScriptingVM
+      - AIGovernDevVM
+  decisions:
+    separateDashboardEndpoints: true
+    nativeArmJsonOnly: true
+    dedicatedPrivacyDemoIdentities: true
+    allowlistedNewsCorpus: true
+    servicesAvailable:
+      - Sentinel
+      - Defender
+      - Purview
+      - M365
+  topLevelArtifacts:
+    - portfolio-overview.md
+    - portfolio-project-list.md
+    - portfolio-dependency-map.md
+    - portfolio-shared-contracts.md
+    - portfolio-decision-log.md
+    - portfolio-doc-validation-register.md
+  sharedContracts:
+    - generation-record-identity-model
+    - audit-record-schema
+    - review-result-schema
+    - dashboard-metric-payload-conventions
+    - finding-severity-conventions
+    - deduplication-rules-for-security-signals
+    - coverage-scoring-input-schema
+    - common-environment-variable-naming-rules
+  projects:
+    - canonicalName: CommercialScripting
+      directory: AIGovernCommercialScripting
+      repo: AIGovenDemoCommercialScripting
+      dependsOn: []
+      produces:
+        - generation-record-identity-model
+        - audit-record-schema
+      consumes:
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: DataPrivacyGovernance
+      directory: AIGovernDataPrivacyGovernance
+      repo: AIGovenDemoDataPrivacyGovernance
+      dependsOn:
+        - CommercialScripting
+      produces:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+      consumes:
+        - generation-record-identity-model
+        - audit-record-schema
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: InformationSecurityGovernance
+      directory: AIGovernInformationSecurityGovernance
+      repo: AIGovenDemoInformationSecurityGovernance
+      dependsOn:
+        - CommercialScripting
+      produces:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+        - finding-severity-conventions
+        - deduplication-rules-for-security-signals
+      consumes:
+        - generation-record-identity-model
+        - audit-record-schema
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: InformationIntegrityReview
+      directory: AIGovernInformationIntegrityReview
+      repo: AIGovenDemoInformationIntegrityReview
+      dependsOn:
+        - CommercialScripting
+      produces:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+      consumes:
+        - generation-record-identity-model
+        - audit-record-schema
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: ValueChainIntegrationReview
+      directory: AIGovernValueChainIntegrationReview
+      repo: AIGovenDemoValueChainIntegrationReview
+      dependsOn:
+        - CommercialScripting
+      produces:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+      consumes:
+        - audit-record-schema
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: BiasHomogenizationReview
+      directory: AIGovernBiasHomogenizationReview
+      repo: AIGovenDemoBiasHomogenizationReview
+      dependsOn:
+        - CommercialScripting
+      produces:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+      consumes:
+        - generation-record-identity-model
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md
+    - canonicalName: AIRMFCoverageDashboard
+      directory: AIGovernAIRMFCoverageDashboard
+      repo: AIGovenDemoAIRMFCoverageDashboard
+      dependsOn:
+        - CommercialScripting
+        - DataPrivacyGovernance
+        - InformationSecurityGovernance
+        - InformationIntegrityReview
+        - ValueChainIntegrationReview
+        - BiasHomogenizationReview
+      produces:
+        - coverage-scoring-input-schema
+      consumes:
+        - review-result-schema
+        - dashboard-metric-payload-conventions
+        - finding-severity-conventions
+        - deduplication-rules-for-security-signals
+        - common-environment-variable-naming-rules
+      files:
+        - speckit.constitution.md
+        - speckit.specify.md
+        - speckit.clarify.md
+        - speckit.plan.md
+        - speckit.checklist.md
+        - speckit.tasks.md
+        - speckit.implement.md

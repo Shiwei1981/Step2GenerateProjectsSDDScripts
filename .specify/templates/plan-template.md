@@ -31,7 +31,29 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- [ ] Scope fidelity confirmed: feature stays within the approved demo and child-project boundary;
+  no hidden expansion into SOC operations, unrelated platform engineering, or production-grade
+  HA or performance design.
+- [ ] Spec-first confirmed: implementation is out of scope for this phase and all design decisions
+  are traceable to requirements, validated constraints, or documented assumptions.
+- [ ] Independent boundary confirmed: interfaces, dependencies, and shared concerns are explicit;
+  this work is independently specifiable, testable, and demonstrable.
+- [ ] Official documentation validation recorded: every API, SDK, auth method, service capability,
+  and deployment pattern has current official documentation support; preview or deprecated
+  dependencies are labeled.
+- [ ] Real-evidence rule satisfied: any dashboard, audit, metric, or evidence surface identifies
+  its real data source, collection path, and derivation logic; no fabricated evidence is used.
+- [ ] Security and identity design defined: Entra authentication, per-service app registration,
+  least-privilege permissions, and secret-delivery strategy are documented.
+- [ ] Deployment and IaC design defined: automation-first and ARM-compatible deployment approach is
+  documented; manual exceptions are explicit.
+- [ ] Data-safety rule satisfied: existing database tables are not modified; any new SQL objects are
+  justified; unresolved database-name ambiguity is preserved as a clarification where relevant.
+- [ ] Testability confirmed: prioritized stories, Given/When/Then scenarios, edge cases,
+  non-functional requirements, test design, and measurable acceptance criteria are complete.
+- [ ] Child-project standard confirmed: naming, command-file baseline, Git/GitHub requirements,
+  environment variable strategy, Entra registration requirements, and metric traceability are
+  documented where applicable.
 
 ## Project Structure
 
